@@ -1,0 +1,40 @@
+name: Snapchat Bot
+
+on:
+  schedule:
+    # Run every 30 minutes
+    - cron: '*/30 * * * *'
+  
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    
+    - name: Install Playwright
+      run: |
+        pip install playwright aiohttp
+        playwright install chromium
+        playwright install-deps
+    
+    - name: Run Snapchat Bot
+      run: python snapchat_bot_github.py
+      timeout-minutes: 30
+    
+    - name: Upload logs on failure
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: bot-logs
+        path: |
+          *.log
+          screenshots/
