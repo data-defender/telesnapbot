@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Playwright
+playwright-report/
+test-results/
+
+# Local development files
+my_profile/
+config.py
+screenshots/
+*.log
+
+# Session file (keep this local only!)
+snapchat_session.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Old bot files (we're using single file now)
+bot.py
+config.example.py
+install.ps1
+POPUP_FIX.md
